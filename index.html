@@ -6,7 +6,7 @@
 <title>English tutoring — Practice, Tests & Students</title>
 <meta name="description" content="English swipe practice, interactive grammar and B2 reading tests, homework, and student knowledge boards.">
 <link rel="stylesheet" href="students.css?v=20261103-tests">
-<link rel="stylesheet" href="test-library.css?v=20261103-tests">
+<link rel="stylesheet" href="test-library.css?v=20261115-power-reading">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -500,6 +500,7 @@
     <p class="menu-group-label">Choose a test</p>
     <a href="#tests/present-perfect" id="perfectTestNav"><span aria-hidden="true">01</span> Present perfect test</a>
     <a href="#tests/ielts-reading-b2" id="readingTestNav"><span aria-hidden="true">02</span> IELTS reading · B2</a>
+    <a href="#tests/48-laws-reading-b2" id="powerTestNav"><span aria-hidden="true">03</span> 48 Laws of Power · B2</a>
   </div>
 </nav>
 
@@ -594,8 +595,15 @@
         <div class="test-tags"><span>40 questions</span><span>About 60 minutes</span></div>
         <span class="test-card-action">Open test <span aria-hidden="true">↗</span></span>
       </a>
+      <a class="test-card reading-test-card" href="#tests/48-laws-reading-b2">
+        <div class="test-card-top"><span class="test-type">Reading · B2 · Test 2</span><span class="test-number" aria-hidden="true">03</span></div>
+        <h2>The 48 Laws<br>of Power</h2>
+        <p>Three original passages on reputation, timing and change, inspired by Robert Greene’s book. Includes the same IELTS-style tasks.</p>
+        <div class="test-tags"><span>40 questions</span><span>About 60 minutes</span></div>
+        <span class="test-card-action">Open test <span aria-hidden="true">↗</span></span>
+      </a>
     </div>
-    <p class="test-save-note">Both tests save progress on this browser. Answers and explanations appear after submission. The reading result is a practice score, not an IELTS band.</p>
+    <p class="test-save-note">Each test saves its own progress on this browser. Answers and explanations appear after submission. Reading results are practice scores, not IELTS bands.</p>
     <div class="materials-heading"><p class="page-eyebrow">Earlier worksheets</p><h2>Present perfect · PDFs</h2></div>
     <div class="material-list">
       <a class="material-link" href="materials/present_perfect_homework.pdf" target="_blank" rel="noopener"><span class="pdf-icon" aria-hidden="true">PDF</span><span><strong>Present perfect homework</strong><small>Verbs, grammar and question practice</small></span><span class="material-open">Open PDF ↗</span></a>
@@ -3225,8 +3233,8 @@ document.getElementById('hintsToggle').onclick = e => {
 
 render();
 </script>
-<script src="test-library.js?v=20261103-tests"></script>
-<script src="students.js?v=20261103-tests"></script>
+<script src="test-library.js?v=20261115-power-reading"></script>
+<script src="students.js?v=20261115-power-reading"></script>
 <script src="vendor/supabase.js?v=2.117.2" defer></script>
 <script src="cloud.js?v=20261006-cloud" defer></script>
 </body>

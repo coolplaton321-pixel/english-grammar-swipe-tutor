@@ -2,7 +2,7 @@
 .menu-panel{width:min(290px,calc(100vw - 40px));max-height:calc(100dvh - 100px);overflow:auto}
 .menu-panel .menu-group-label{margin:8px 8px 4px;padding:14px 7px 4px;border-top:1px solid var(--line);color:var(--ink-soft);font:700 10px var(--sans);letter-spacing:.1em;text-transform:uppercase}
 .menu-panel a>span{width:22px;flex-shrink:0;text-align:center}
-.menu-panel #perfectTestNav>span,.menu-panel #readingTestNav>span{font:600 10px var(--sans);padding:5px 0;border-radius:5px;background:#EAF0EC;color:#426456}
+.menu-panel #perfectTestNav>span,.menu-panel #readingTestNav>span,.menu-panel #powerTestNav>span{font:600 10px var(--sans);padding:5px 0;border-radius:5px;background:#EAF0EC;color:#426456}
 .tests-view{flex:1;min-width:0}
 .test-library{width:min(1120px,100%);margin:0 auto;padding:110px 28px 45px}
 .test-library h1{font:800 clamp(30px,4vw,44px)/1.2 var(--display);letter-spacing:-.04em;margin:0 0 12px}

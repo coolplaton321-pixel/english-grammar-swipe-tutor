@@ -244,7 +244,7 @@
     document.body.classList.toggle('drill-mode', practiceActive && mode === 'drill');
     document.body.classList.toggle('hints-open', practiceActive && !$('globalHints').hidden);
     if (!practiceActive) stopTimer();
-    [['studentsNav',studentsActive],['practiceNav',practiceActive],['testsNav',testsActive && !window.englishTests.isTest(location.hash)],['perfectTestNav',location.hash === '#tests/present-perfect'],['readingTestNav',location.hash === '#tests/ielts-reading-b2']].forEach(([id,active]) => {
+    [['studentsNav',studentsActive],['practiceNav',practiceActive],['testsNav',testsActive && !window.englishTests.isTest(location.hash)],['perfectTestNav',location.hash === '#tests/present-perfect'],['readingTestNav',location.hash === '#tests/ielts-reading-b2'],['powerTestNav',location.hash === '#tests/48-laws-reading-b2']].forEach(([id,active]) => {
       if (active) $(id).setAttribute('aria-current','page');
       else $(id).removeAttribute('aria-current');
     });

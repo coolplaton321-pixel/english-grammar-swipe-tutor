@@ -2,7 +2,8 @@
 (() => {
   const tests = {
     '#tests/present-perfect': {title:'Present perfect test',src:'tests-content/present-perfect-test.html'},
-    '#tests/ielts-reading-b2': {title:'IELTS-style reading · B2',src:'tests-content/ielts-reading-b2-test.html'}
+    '#tests/ielts-reading-b2': {title:'IELTS-style reading · B2',src:'tests-content/ielts-reading-b2-test.html'},
+    '#tests/48-laws-reading-b2': {title:'48 Laws of Power · B2 Reading',src:'tests-content/48-laws-reading-b2-test.html'}
   };
   const $ = id => document.getElementById(id);
   let current = null;

@@ -32,6 +32,10 @@ test('test routes open the correct local document and unload it when leaving',()
   app.show('#tests/ielts-reading-b2');
   assert.equal(get('testFrame').src,'tests-content/ielts-reading-b2-test.html');
   assert.equal(get('testFrame').title,'IELTS-style reading · B2');
+  app.show('#tests/48-laws-reading-b2');
+  assert.equal(get('testFrame').src,'tests-content/48-laws-reading-b2-test.html');
+  assert.equal(get('testFrame').title,'48 Laws of Power · B2 Reading');
+  assert.equal(app.isTest('#tests/48-laws-reading-b2'),true);
   app.show(null);
   assert.equal(get('testsView').hidden,true);
   assert.equal(get('testFrame').src,undefined,'unload to stop the hidden test timer');
@@ -48,9 +52,9 @@ test('unknown test routes show the library without requesting an arbitrary URL',
   assert.equal(get('testFrame').src,undefined);
 });
 
-test('both hosted tests have forty questions, separate saved attempts, and valid answer keys',()=>{
+test('all hosted tests have forty questions, separate saved attempts, and valid answer keys',()=>{
   const keys=[];
-  for(const filename of ['present-perfect-test.html','ielts-reading-b2-test.html']){
+  for(const filename of ['present-perfect-test.html','ielts-reading-b2-test.html','48-laws-reading-b2-test.html']){
     const text=fs.readFileSync(path.join(root,'tests-content',filename),'utf8');
     const core=text.match(/<script id="test-core">([\s\S]*?)<\/script>/)[1];
     const ctx=vm.createContext({});vm.runInContext(core,ctx);
@@ -61,14 +65,48 @@ test('both hosted tests have forty questions, separate saved attempts, and valid
     assert.doesNotMatch(text,/<p class="hint">/);
     for(const script of text.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);
   }
-  assert.equal(new Set(keys).size,2,'attempts must not overwrite one another');
+  assert.equal(new Set(keys).size,3,'attempts must not overwrite one another');
 });
 
 test('menu, hub and previous PDF links point to packaged resources',()=>{
-  for(const route of ['#tests','#tests/present-perfect','#tests/ielts-reading-b2'])assert.ok(html.includes(`href="${route}"`));
+  for(const route of ['#tests','#tests/present-perfect','#tests/ielts-reading-b2','#tests/48-laws-reading-b2'])assert.ok(html.includes(`href="${route}"`));
   assert.ok(html.indexOf('src="test-library.js')<html.indexOf('src="students.js'));
   const links=[...html.matchAll(/href="(materials\/[^"]+)"/g)].map(m=>m[1]);
   assert.equal(links.length,3);
   for(const file of links)assert.equal(fs.readFileSync(path.join(root,file)).subarray(0,5).toString(),'%PDF-');
   new vm.Script(fs.readFileSync(path.join(root,'students.js'),'utf8'));
+});
+
+test('power reading has complete evidence, balanced task coverage and strict word limits',()=>{
+  const text=fs.readFileSync(path.join(root,'tests-content/48-laws-reading-b2-test.html'),'utf8');
+  const core=text.match(/<script id="test-core">([\s\S]*?)<\/script>/)[1];
+  const ctx=vm.createContext({});vm.runInContext(core,ctx);
+  const data=JSON.parse(vm.runInContext('JSON.stringify(DATA)',ctx));
+  const key=['iv','vi','v','iii','ii','vii','FALSE','TRUE','NOT GIVEN','TRUE','proof sheet','replacement paper','deadline','C','A','D','B','D','F','E','B','one room','shared log','colour','training','six weeks','TRUE','FALSE','NOT GIVEN','TRUE','FALSE','noticeboard','two teams','practice account','update','B','D','A','C','B'];
+  assert.deepEqual(data.questions.map(q=>q.answer),key);
+  assert.deepEqual(data.passages.map((p,s)=>data.questions.filter(q=>q.section===s).length),[13,13,14]);
+  assert.equal(new Set(data.questions.map(q=>q.prompt)).size,40);
+  const kinds={};
+  for(const q of data.questions){
+    kinds[q.kind]=(kinds[q.kind]||0)+1;
+    const p=data.passages[q.section],paragraph=p.paragraphs.find(([l])=>l===q.paragraph)[1];
+    assert.ok(paragraph.includes(q.evidence),`Question ${q.id} evidence`);
+    assert.ok(q.explanation.length>35);
+    if(q.options)assert.ok(q.options.some(o=>o.value===q.answer));
+    if(q.kind==='completion'){
+      assert.ok(paragraph.toLowerCase().includes(q.answer));
+      assert.ok(q.answer.split(/\s+/).length<=q.limit);
+      assert.equal(vm.runInContext(`gradeQuestion(DATA.questions[${q.id-1}],${JSON.stringify('the '+q.answer)})`,ctx),false);
+    }
+  }
+  assert.deepEqual(kinds,{heading:6,tfng:9,completion:12,choice:9,information:4});
+  for(const p of data.passages){
+    assert.ok(p.wordCount>=500&&p.wordCount<=650);
+    assert.deepEqual(p.paragraphs.map(([l])=>l),['A','B','C','D','E','F']);
+    assert.equal(new Set(p.groups.flatMap(g=>g.ids)).size,p.groups.flatMap(g=>g.ids).length);
+  }
+  assert.equal(new Set(data.questions.filter(q=>q.kind==='heading').map(q=>q.answer)).size,6);
+  for(const [id,answer] of [[22,'1 room'],[24,'color'],[26,'6 weeks'],[33,'2 teams']])assert.equal(vm.runInContext(`gradeQuestion(DATA.questions[${id-1}],${JSON.stringify(answer)})`,ctx),true);
+  assert.match(text,/publisher’s overview/);
+  assert.doesNotMatch(text,/Small projects|Making room for learning|Delivering a quieter city/);
 });
