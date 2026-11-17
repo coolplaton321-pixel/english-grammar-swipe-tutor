@@ -533,7 +533,7 @@
     <span>New irr verbs</span><b>20</b>
   </button>
   <button type="button" data-deck="ing-spelling">
-    <span>-ING spelling</span><b>40</b>
+    <span>-ING spelling</span><b>80</b>
   </button>
 </aside>
 
@@ -1647,7 +1647,7 @@ const NEW_IRREGULAR_VERB_QUESTIONS = NEW_IRREGULAR_VERBS.map(([verb,second,third
   example
 }));
 
-/* Spelling patterns from the -ing lesson: 33 word forms and 7 corrections. */
+/* Spelling patterns from the -ing lesson: 73 word forms and 7 corrections. */
 const ING_SPELLING_RULES = {
   unchanged:"Add -ing to the base form. Keep a final y, including after a consonant: study → studying, enjoy → enjoying.",
   finalE:"Usually remove a final silent e before adding -ing: make → making, write → writing.",
@@ -1697,7 +1697,47 @@ const ING_WORD_FORMS = [
   ["picnic","picnicking","finalC","They are picnicking by the lake."],
   ["travel","travelling / traveling","regionalL","We have been travelling around Ireland."],
   ["label","labelling / labeling","regionalL","She is labelling the boxes."],
-  ["cancel","cancelling / canceling","regionalL","They are cancelling the meeting."]
+  ["cancel","cancelling / canceling","regionalL","They are cancelling the meeting."],
+  ["come","coming","finalE","My friends are coming over for dinner."],
+  ["have","having","finalE","We are having lunch in the garden."],
+  ["leave","leaving","finalE","She is leaving for work in ten minutes."],
+  ["move","moving","finalE","They have been moving furniture all morning."],
+  ["use","using","finalE","I have been using this dictionary for years."],
+  ["smile","smiling","finalE","The baby is smiling at her father."],
+  ["dance","dancing","finalE","We have been dancing since the music started."],
+  ["close","closing","finalE","He is closing the shop for the night."],
+  ["sit","sitting","double","I have been sitting here for half an hour."],
+  ["get","getting","double","It is getting colder outside."],
+  ["put","putting","double","She is putting the books on the shelf."],
+  ["cut","cutting","double","He is cutting vegetables for the soup."],
+  ["shop","shopping","double","They are shopping for a birthday present."],
+  ["chat","chatting","double","We have been chatting since breakfast."],
+  ["drop","dropping","double","The temperature has been dropping all evening."],
+  ["jog","jogging","double","She has been jogging in the park."],
+  ["admit","admitting","stressed","He is finally admitting his mistake."],
+  ["commit","committing","stressed","Committing to daily practice takes discipline."],
+  ["permit","permitting","stressed","The council is permitting visitors to enter the gardens."],
+  ["refer","referring","stressed","Which book are you referring to?"],
+  ["occur","occurring","stressed","The same problem has been occurring all week."],
+  ["regret","regretting","stressed","I am already regretting that decision."],
+  ["offer","offering","unstressed","The café is offering free refills today."],
+  ["happen","happening","unstressed","What has been happening in your neighbourhood?"],
+  ["listen","listening","unstressed","I have been listening to a new podcast."],
+  ["enter","entering","unstressed","The students are entering the classroom."],
+  ["cook","cooking","twoVowels","He has been cooking since five o’clock."],
+  ["rain","raining","twoVowels","It has been raining for three hours."],
+  ["clean","cleaning","twoVowels","We have been cleaning the kitchen all morning."],
+  ["dream","dreaming","twoVowels","She has been dreaming about a trip to Japan."],
+  ["ask","asking","twoConsonants","Thank you for asking about my exam."],
+  ["jump","jumping","twoConsonants","The children are jumping over puddles."],
+  ["start","starting","twoConsonants","I am starting a new course next week."],
+  ["mix","mixing","wxy","She is mixing the ingredients in a large bowl."],
+  ["grow","growing","wxy","We have been growing tomatoes on the balcony."],
+  ["stay","staying","wxy","They are staying with friends this weekend."],
+  ["carry","carrying","unchanged","He is carrying two heavy bags."],
+  ["try","trying","unchanged","I have been trying to call you all afternoon."],
+  ["flee","fleeing","keepEE","The animals are fleeing from the fire."],
+  ["model","modelling / modeling","regionalL","She is modelling a new coat for the catalogue."]
 ];
 const ING_SPELLING_QUESTIONS = ING_WORD_FORMS.map(([verb,form,rule,example]) => ({
   task:"Write the -ing form", tense:"ing",

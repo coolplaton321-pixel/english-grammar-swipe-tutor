@@ -57,16 +57,17 @@ test('sidebar counts derive from the actual banks',()=>{
   const buttons=['present-perfect','present-perfect-continuous','tenses','verbs','new-irr-verbs','ing-spelling'].map(deck=>({dataset:{deck},classList:{toggle(){}},badge:{},querySelector(){return this.badge;}}));
   const syncSource=inline.slice(inline.indexOf('function syncDrillSide(){'),inline.indexOf('function shuffledQuestions(){'));
   vm.runInNewContext(`${bankSource}\nlet drillDeck='verbs';\n${syncSource}\nsyncDrillSide();`,{document:{querySelectorAll:()=>buttons}});
-  assert.deepEqual(buttons.map(button=>button.badge.textContent),[100,30,112,80,20,40]);
+  assert.deepEqual(buttons.map(button=>button.badge.textContent),[100,30,112,80,20,80]);
 });
 
 test('-ING spelling covers the lesson patterns, valid regional forms and sentence corrections',()=>{
-  assert.equal(banks.ing.length,40);
+  assert.equal(banks.ing.length,80);
   const forms=banks.ing.filter(q=>q.task==='Write the -ing form');
   const fixes=banks.ing.filter(q=>q.task==='Fix the mistake');
-  assert.equal(forms.length,33);
+  assert.equal(forms.length,73);
   assert.equal(fixes.length,7);
   const expected={work:'working',read:'reading',study:'studying',enjoy:'enjoying',make:'making',write:'writing',take:'taking',practise:'practising',see:'seeing',agree:'agreeing',be:'being',dye:'dyeing',lie:'lying',tie:'tying',die:'dying',run:'running',swim:'swimming',stop:'stopping',plan:'planning',wait:'waiting',help:'helping',snow:'snowing',fix:'fixing',play:'playing',begin:'beginning',prefer:'preferring',open:'opening',visit:'visiting',panic:'panicking',picnic:'picnicking',travel:'travelling / traveling',label:'labelling / labeling',cancel:'cancelling / canceling'};
+  Object.assign(expected,{come:'coming',have:'having',leave:'leaving',move:'moving',use:'using',smile:'smiling',dance:'dancing',close:'closing',sit:'sitting',get:'getting',put:'putting',cut:'cutting',shop:'shopping',chat:'chatting',drop:'dropping',jog:'jogging',admit:'admitting',commit:'committing',permit:'permitting',refer:'referring',occur:'occurring',regret:'regretting',offer:'offering',happen:'happening',listen:'listening',enter:'entering',cook:'cooking',rain:'raining',clean:'cleaning',dream:'dreaming',ask:'asking',jump:'jumping',start:'starting',mix:'mixing',grow:'growing',stay:'staying',carry:'carrying',try:'trying',flee:'fleeing',model:'modelling / modeling'});
   for(const q of forms){
     const verb=q.prompt.split(' →')[0];
     assert.equal(q.answer,`${verb} → ${expected[verb]}`);
@@ -83,7 +84,7 @@ test('-ING spelling covers the lesson patterns, valid regional forms and sentenc
   const shuffle=inline.slice(inline.indexOf('function shuffledQuestions(){'),inline.indexOf('function restartDrill('));
   const metadata=inline.slice(inline.indexOf('/* Default explanations'),inline.indexOf('/* Each task type'));
   const result=vm.runInNewContext(`${bankSource}\n${metadata}\nlet drillDeck='ing-spelling';\n${active}\n${shuffle}\n({selected:activeDrillBank(),shuffled:shuffledQuestions(),tense:TENSES.ing})`);
-  assert.equal(result.selected.length,40);
+  assert.equal(result.selected.length,80);
   assert.deepEqual(Array.from(result.shuffled,q=>q.prompt).sort(),Array.from(banks.ing,q=>q.prompt).sort());
   assert.equal(result.tense.name,'-ING spelling');
 });
