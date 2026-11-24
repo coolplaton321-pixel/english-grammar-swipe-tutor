@@ -12,6 +12,7 @@ https://coolplaton321-pixel.github.io/english-grammar-swipe-tutor/
 - `#tests/present-perfect`: the 40-question Present Perfect Simple / Continuous and reading test.
 - `#tests/ielts-reading-b2`: three B2 reading passages with 40 IELTS-style questions.
 - `#tests/48-laws-reading-b2`: a second B2 reading test with 40 questions and original fictional cases inspired by selected themes from Robert Greene’s *The 48 Laws of Power*.
+- `#tests/modal-verbs`: a 40-question test for the modal verbs lesson, with 20 questions for Part 1 and 20 for Part 2. Four sections cover meaning and forms, with a separate score for each part, saved browser-local progress, answer explanations, review filters and downloadable results.
 
 The top-left menu links to Practice, Students, the test library and each interactive test. Tests open inside the app, with an option to open the standalone file in a new tab. They keep separate browser-local attempts, show answers and explanations after submission, and unload when leaving so their timers stop. The B2 reading score is a practice score, not an IELTS band. Self-contained test files are in `tests-content/`; the previous homework, printable test and 20-of-each question worksheet are in `materials/`. Rebuild the power-themed reading test with `python3 scripts/build-power-reading.py`. It covers reputation, attention, practical demonstration, timing and gradual change. The book themes are attributed to the publisher’s overview inside the test, and all cases and questions are original.
 
