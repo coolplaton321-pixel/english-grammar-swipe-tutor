@@ -5,6 +5,8 @@ https://coolplaton321-pixel.github.io/english-grammar-swipe-tutor/
 
 ## Navigation
 
+In Practice → Grammar drill, **Grammar quiz** mixes 60 swipe cards: 20 Present Perfect Simple / Continuous, 20 modal verbs and 20 -ING spelling tasks. Each card has an optional explanation and example, an answer reveal and self-assessment; results break down by grammar topic. Shuffle restarts the full quiz in a new order.
+
 - `#practice`: existing grammar drills, speaking, reading and hints.
 - `#students`: Taras, Marina and Anton.
 - `#students/taras`, `#students/marina`, `#students/anton`: individual grammar knowledge boards.

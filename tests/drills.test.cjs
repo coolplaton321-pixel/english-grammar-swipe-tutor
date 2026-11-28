@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const html = fs.readFileSync(path.join(__dirname,'../index.html'),'utf8');
 const inline = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const bankSource = inline.slice(inline.indexOf('const QUESTIONS = ['),inline.indexOf('/* Default explanations'));
-const banks = vm.runInNewContext(`${bankSource}\n({mixed:QUESTIONS,verbs:VERB_FORM_QUESTIONS,perfect:PRESENT_PERFECT_QUESTIONS,continuous:PRESENT_PERFECT_CONTINUOUS_QUESTIONS,extra:EXTRA_VERB_FORMS,added:NEW_VERB_FORMS,newIrregular:NEW_IRREGULAR_VERB_QUESTIONS,ing:ING_SPELLING_QUESTIONS})`);
+const banks = vm.runInNewContext(`${bankSource}\n({mixed:QUESTIONS,verbs:VERB_FORM_QUESTIONS,perfect:PRESENT_PERFECT_QUESTIONS,continuous:PRESENT_PERFECT_CONTINUOUS_QUESTIONS,extra:EXTRA_VERB_FORMS,added:NEW_VERB_FORMS,newIrregular:NEW_IRREGULAR_VERB_QUESTIONS,ing:ING_SPELLING_QUESTIONS,quiz:GRAMMAR_QUIZ_QUESTIONS})`);
 
 test('all inline practice code parses',()=>{assert.doesNotThrow(()=>new vm.Script(inline));});
 
@@ -27,7 +27,7 @@ test('Present Perfect is doubled; verb forms expand without changing mixed tense
 });
 
 test('expanded decks have unique, complete prompts and valid task types',()=>{
-  for(const bank of [banks.perfect,banks.verbs,banks.continuous,banks.newIrregular,banks.ing]) {
+  for(const bank of [banks.perfect,banks.verbs,banks.continuous,banks.newIrregular,banks.ing,banks.quiz]) {
     assert.equal(new Set(bank.map(question=>question.prompt.toLowerCase().trim())).size,bank.length);
     for(const question of bank) {
       for(const field of ['task','tense','prompt','answer','context']) {
@@ -35,8 +35,8 @@ test('expanded decks have unique, complete prompts and valid task types',()=>{
         assert.ok(question[field].trim(),`${field}: ${question.prompt}`);
         assert.doesNotMatch(question[field],/undefined|null/);
       }
-      assert.ok(['pr','ps','vf','prc','ing'].includes(question.tense));
-      assert.ok(['Put the correct form','Write the third form','Fix the mistake','Build the sentence','Choose V2 and V3','Write the -ing form'].includes(question.task));
+      assert.ok(['pr','ps','vf','prc','ing','modal'].includes(question.tense));
+      assert.ok(['Put the correct form','Write the third form','Fix the mistake','Build the sentence','Choose V2 and V3','Write the -ing form','Choose the correct option'].includes(question.task));
     }
   }
 });
@@ -54,10 +54,59 @@ test('new participles and their V2 contrasts are correct',()=>{
 });
 
 test('sidebar counts derive from the actual banks',()=>{
-  const buttons=['present-perfect','present-perfect-continuous','tenses','verbs','new-irr-verbs','ing-spelling'].map(deck=>({dataset:{deck},classList:{toggle(){}},badge:{},querySelector(){return this.badge;}}));
+  const buttons=['present-perfect','present-perfect-continuous','tenses','verbs','new-irr-verbs','ing-spelling','grammar-quiz'].map(deck=>({dataset:{deck},classList:{toggle(){}},badge:{},querySelector(){return this.badge;}}));
   const syncSource=inline.slice(inline.indexOf('function syncDrillSide(){'),inline.indexOf('function shuffledQuestions(){'));
   vm.runInNewContext(`${bankSource}\nlet drillDeck='verbs';\n${syncSource}\nsyncDrillSide();`,{document:{querySelectorAll:()=>buttons}});
-  assert.deepEqual(buttons.map(button=>button.badge.textContent),[100,30,112,80,20,80]);
+  assert.deepEqual(buttons.map(button=>button.badge.textContent),[100,30,112,80,20,80,60]);
+});
+
+test('mixed grammar quiz balances three topics, preserves shuffle and provides complete review metadata',()=>{
+  assert.equal(banks.quiz.length,60);
+  const counts={};
+  for(const q of banks.quiz){
+    counts[q.tense]=(counts[q.tense]||0)+1;
+    assert.ok(q.theory?.trim()&&q.example?.trim());
+    assert.doesNotMatch(q.answer,/\*|____/);
+  }
+  assert.deepEqual(counts,{pr:10,modal:20,ing:20,prc:10});
+  for(let i=0;i<60;i+=3){
+    assert.ok(['pr','prc'].includes(banks.quiz[i].tense));
+    assert.equal(banks.quiz[i+1].tense,'modal');
+    assert.equal(banks.quiz[i+2].tense,'ing');
+  }
+  const modal=banks.quiz.filter(q=>q.tense==='modal');
+  assert.equal(modal[0].answer,'You mustn’t take photos here.');
+  assert.equal(modal[1].answer,'You don’t have to complete it tonight.');
+  assert.match(modal[0].theory,/prohibition/);
+  assert.match(modal[1].theory,/no obligation/);
+  assert.equal(modal[8].answer,'We will be able to visit you after the car is repaired.');
+  assert.equal(modal[15].answer,'The floor is dry, so the cleaner must have finished already.');
+  assert.equal(modal[17].answer,'He might have forgotten the password.');
+  const forms=banks.quiz.filter(q=>q.tense==='ing').map(q=>q.answer);
+  for(const answer of ['lie → lying','dye → dyeing','admit → admitting','offer → offering','panic → panicking','occur → occurring','travel → travelling / traveling','model → modelling / modeling'])assert.ok(forms.includes(answer));
+  const active=inline.slice(inline.indexOf('function activeDrillBank(){'),inline.indexOf('function syncDrillSide(){'));
+  const shuffle=inline.slice(inline.indexOf('function shuffledQuestions(){'),inline.indexOf('function restartDrill('));
+  const metadata=inline.slice(inline.indexOf('/* Default explanations'),inline.indexOf('const taskHead ='));
+  const result=vm.runInNewContext(`${bankSource}\n${metadata}\nlet drillDeck='grammar-quiz';\n${active}\n${shuffle}\n({selected:activeDrillBank(),shuffled:shuffledQuestions(),tense:TENSES.modal,theory:THEORY.modal,example:EXAMPLE.modal,task:TASKMETA['Choose the correct option']})`);
+  assert.equal(result.selected.length,60);
+  assert.deepEqual(Array.from(result.shuffled,q=>q.prompt).sort(),Array.from(banks.quiz,q=>q.prompt).sort());
+  assert.equal(result.tense.name,'Modal verbs');
+  assert.ok(result.theory&&result.example&&result.task.i);
+  assert.match(html,/data-deck="grammar-quiz"[\s\S]*?<span>Grammar quiz<\/span><b>60<\/b>/);
+});
+
+test('mixed quiz results show all topics and missed modal cards',()=>{
+  const metadata=inline.slice(inline.indexOf('/* Default explanations'),inline.indexOf('/* Each task type'));
+  const showResult=inline.slice(inline.indexOf('function showResult(){'),inline.indexOf('/*',inline.indexOf('function showResult(){')));
+  const resultBox={querySelector:()=>({})}, rail={style:{}};
+  const document={createElement:()=>resultBox,getElementById:id=>{assert.equal(id,'rail');return rail;}};
+  const source=`${bankSource}\n${metadata}\nconst results=GRAMMAR_QUIZ_QUESTIONS.map((q,i)=>({q,correct:i!==1}));\nconst stage={appendChild(){}};\nfunction updateHud(){}\nfunction styleSentence(s){return s;}\nfunction restartDrill(){}\n${showResult}\nshowResult();`;
+  vm.runInNewContext(source,{document});
+  assert.match(resultBox.innerHTML,/59<small> \/ 60/);
+  assert.match(resultBox.innerHTML,/Modal verbs<\/span><span[^>]*>19\/20/);
+  for(const label of ['Present Perfect','Present Perfect Continuous','-ING spelling','Worth another look:'])assert.ok(resultBox.innerHTML.includes(label));
+  assert.ok(resultBox.innerHTML.includes('NO PHOTOGRAPHY'));
+  assert.equal(rail.style.width,'100%');
 });
 
 test('-ING spelling covers the lesson patterns, valid regional forms and sentence corrections',()=>{
