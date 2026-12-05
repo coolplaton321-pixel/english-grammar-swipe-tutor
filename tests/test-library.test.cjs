@@ -40,6 +40,13 @@ test('test routes open the correct local document and unload it when leaving',()
   assert.equal(get('testFrame').src,'tests-content/48-laws-stories-c1-test.html');
   assert.equal(get('testFrame').title,'48 Laws · Book stories · C1');
   assert.equal(app.isTest('#tests/48-laws-stories-c1'),true);
+  app.show('#tests/student-perfect-reading-modals');
+  assert.equal(get('testFrame').src,'tests-content/student-perfect-reading-modals-test.html');
+  assert.equal(get('testFrame').title,'Student test · Perfect forms, reading & modals');
+  assert.equal(app.isTest('#tests/student-perfect-reading-modals'),true);
+  const loads=get('testFrame').loads;
+  app.show('#tests/student-perfect-reading-modals');
+  assert.equal(get('testFrame').loads,loads,'same student route preserves the active attempt');
   app.show(null);
   assert.equal(get('testsView').hidden,true);
   assert.equal(get('testFrame').src,undefined,'unload to stop the hidden test timer');
@@ -58,7 +65,7 @@ test('unknown test routes show the library without requesting an arbitrary URL',
 
 test('all hosted tests have forty questions, separate saved attempts, and valid answer keys',()=>{
   const keys=[];
-  for(const filename of ['present-perfect-test.html','ielts-reading-b2-test.html','48-laws-reading-b2-test.html','48-laws-stories-c1-test.html']){
+  for(const filename of ['present-perfect-test.html','ielts-reading-b2-test.html','48-laws-reading-b2-test.html','48-laws-stories-c1-test.html','modal-verbs-test.html','student-perfect-reading-modals-test.html']){
     const text=fs.readFileSync(path.join(root,'tests-content',filename),'utf8');
     const core=text.match(/<script id="test-core">([\s\S]*?)<\/script>/)[1];
     const ctx=vm.createContext({});vm.runInContext(core,ctx);
@@ -69,11 +76,11 @@ test('all hosted tests have forty questions, separate saved attempts, and valid 
     assert.doesNotMatch(text,/<p class="hint">/);
     for(const script of text.matchAll(/<script[^>]*>([\s\S]*?)<\/script>/g))new vm.Script(script[1]);
   }
-  assert.equal(new Set(keys).size,4,'attempts must not overwrite one another');
+  assert.equal(new Set(keys).size,6,'attempts must not overwrite one another');
 });
 
 test('menu, hub and previous PDF links point to packaged resources',()=>{
-  for(const route of ['#tests','#tests/present-perfect','#tests/ielts-reading-b2','#tests/48-laws-reading-b2','#tests/48-laws-stories-c1'])assert.ok(html.includes(`href="${route}"`));
+  for(const route of ['#tests','#tests/present-perfect','#tests/ielts-reading-b2','#tests/48-laws-reading-b2','#tests/48-laws-stories-c1','#tests/modal-verbs','#tests/student-perfect-reading-modals'])assert.ok(html.includes(`href="${route}"`));
   assert.ok(html.indexOf('src="test-library.js')<html.indexOf('src="students.js'));
   const links=[...html.matchAll(/href="(materials\/[^"]+)"/g)].map(m=>m[1]);
   assert.equal(links.length,3);

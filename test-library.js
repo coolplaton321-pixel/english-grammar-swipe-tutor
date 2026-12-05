@@ -5,7 +5,8 @@
     '#tests/ielts-reading-b2': {title:'IELTS-style reading · B2',src:'tests-content/ielts-reading-b2-test.html'},
     '#tests/48-laws-reading-b2': {title:'48 Laws of Power · B2 Reading',src:'tests-content/48-laws-reading-b2-test.html'},
     '#tests/48-laws-stories-c1': {title:'48 Laws · Book stories · C1',src:'tests-content/48-laws-stories-c1-test.html'},
-    '#tests/modal-verbs': {title:'Modal verbs · Parts 1 & 2',src:'tests-content/modal-verbs-test.html'}
+    '#tests/modal-verbs': {title:'Modal verbs · Parts 1 & 2',src:'tests-content/modal-verbs-test.html'},
+    '#tests/student-perfect-reading-modals': {title:'Student test · Perfect forms, reading & modals',src:'tests-content/student-perfect-reading-modals-test.html'}
   };
   const $ = id => document.getElementById(id);
   let current = null;
